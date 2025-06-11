@@ -25,7 +25,7 @@ export default defineNuxtModule({
     // Set runtime options
     const cache = resolve(nuxt.options.rootDir, ".static_images.txt");
     nuxt.options.runtimeConfig.public.nuxt_image_generator = {
-      is_static: nuxt.options._generate,
+      is_static: nuxt.options.nitro.static || (nuxt.options as any)._generate /* TODO: remove in future */,
       root_dir: nuxt.options.rootDir,
       cache,
       output_dir,
